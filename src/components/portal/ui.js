@@ -1,0 +1,164 @@
+'use client';
+import { useCallback, useEffect, useState } from 'react';
+import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
+
+// Load data from the API with loading/error state and a reload function.
+// `key` forces a reload when it changes (e.g. after another list refreshes).
+export function useApi(path, key) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const load = useCallback(async () => {
+    if (!path) return;
+    setLoading(true);
+    try {
+      setData(await api(path));
+      setError('');
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path, key]);
+  useEffect(() => { load(); }, [load]);
+  return { data, error, loading, reload: load, setData };
+}
+
+export function PageHeader({ title, subtitle, children }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="text-3xl font-extrabold tracking-tight text-neutral-950">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+      </div>
+      {children && <div className="flex flex-wrap gap-2">{children}</div>}
+    </div>
+  );
+}
+
+export function Stat({ label, value, tone = 'brand', hint }) {
+  const tones = { brand: 'text-brand-700', navy: 'text-neutral-950', green: 'text-emerald-600', amber: 'text-amber-600', red: 'text-red-600' };
+  return (
+    <div className="card p-5">
+      <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{label}</p>
+      <p className={`mt-2 font-display text-2xl font-extrabold ${tones[tone]}`}>{value}</p>
+      {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
+    </div>
+  );
+}
+
+export function Alert({ children, tone = 'error' }) {
+  if (!children) return null;
+  const c = tone === 'error' ? 'bg-red-50 text-red-700' : tone === 'success' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800';
+  return <div className={`rounded-lg px-4 py-3 text-sm ${c}`}>{children}</div>;
+}
+
+// Shimmering placeholder rows while a page loads.
+export function Loading({ rows = 5 }) {
+  return (
+    <div className="card space-y-3 p-5" aria-busy="true" aria-label="Loading">
+      <div className="skeleton h-5 w-1/3" />
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="flex items-center gap-4">
+          <div className="skeleton h-9 w-9 rounded-full" />
+          <div className="flex-1 space-y-2"><div className="skeleton h-3" style={{ width: `${70 - i * 7}%` }} /><div className="skeleton h-3 w-1/4" /></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Empty({ children, action }) {
+  return (
+    <div className="rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center text-sm text-slate-500">
+      <svg className="mx-auto mb-3 text-brand-300" width="72" height="56" viewBox="0 0 72 56" fill="none" aria-hidden="true">
+        <rect x="8" y="10" width="56" height="40" rx="6" fill="currentColor" opacity=".18" />
+        <rect x="14" y="4" width="44" height="40" rx="6" fill="currentColor" opacity=".35" />
+        <rect x="20" y="14" width="24" height="4" rx="2" fill="currentColor" />
+        <rect x="20" y="22" width="32" height="4" rx="2" fill="currentColor" opacity=".7" />
+        <rect x="20" y="30" width="18" height="4" rx="2" fill="currentColor" opacity=".5" />
+      </svg>
+      {children}
+      {action && <div className="mt-4">{action}</div>}
+    </div>
+  );
+}
+
+// Panel that slides in from the right, for opening a record without leaving the list.
+export function SlideOver({ open, onClose, title, subtitle, children, footer }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true">
+      <div className="anim-fade absolute inset-0 bg-slate-900/40" onMouseDown={onClose} />
+      <div className="anim-slide absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
+          <div className="min-w-0"><h2 className="truncate text-lg font-bold text-neutral-950">{title}</h2>{subtitle && <div className="mt-0.5 text-xs text-slate-500">{subtitle}</div>}</div>
+          <button className="btn-ghost btn-sm" onClick={onClose} aria-label="Close panel">✕</button>
+        </div>
+        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        {footer && <div className="border-t border-slate-200 px-6 py-3">{footer}</div>}
+      </div>
+    </div>
+  );
+}
+
+export function Modal({ open, onClose, title, children, wide }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 sm:items-center" onMouseDown={onClose}>
+      <div className={`card w-full ${wide ? 'max-w-3xl' : 'max-w-lg'} p-6`} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-bold text-neutral-950">{title}</h2>
+          <button className="btn-ghost btn-sm" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function Field({ label, children, className = '' }) {
+  return (
+    <label className={`block ${className}`}>
+      <span className="label">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+const STATUS_TONE = {
+  NEW: 'bg-sky-100 text-sky-700', CONTACTED: 'bg-indigo-100 text-indigo-700', FOLLOW_UP: 'bg-amber-100 text-amber-700',
+  NOT_INTERESTED: 'bg-slate-200 text-slate-600', READY_FOR_COUNSELLING: 'bg-violet-100 text-violet-700',
+  COUNSELLING: 'bg-fuchsia-100 text-fuchsia-700', ENROLLED: 'bg-emerald-100 text-emerald-700', LOST: 'bg-red-100 text-red-700',
+  PAID: 'bg-emerald-100 text-emerald-700', PENDING: 'bg-amber-100 text-amber-700', FAILED: 'bg-red-100 text-red-700', REFUNDED: 'bg-slate-200 text-slate-600',
+  ACTIVE: 'bg-emerald-100 text-emerald-700', DISABLED: 'bg-red-100 text-red-700', COMPLETED: 'bg-sky-100 text-sky-700', DROPPED: 'bg-slate-200 text-slate-600',
+};
+
+export function StatusBadge({ status }) {
+  return <span className={`badge ${STATUS_TONE[status] || 'bg-slate-100 text-slate-700'}`}>{String(status).replace(/_/g, ' ').toLowerCase().replace(/^\w/, (c) => c.toUpperCase())}</span>;
+}
+
+// Pages render only once the signed-in user is known (the layout always renders its children).
+export function withUser(Page) {
+  function Guarded(props) {
+    const { user } = useAuth();
+    if (!user) return <Loading />;
+    return <Page {...props} />;
+  }
+  Guarded.displayName = `withUser(${Page.name})`;
+  return Guarded;
+}

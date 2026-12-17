@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0b1a2e;
+  --color-navy-900: #10273b;
+  --color-navy-800: #16314c;
+  --color-navy-700: #194256;
+  --color-navy-600: #1e3f5e;
+  /* Brand blue, matched to the INTERNINFOTECH logo (#4998e3). */
+  --color-brand-50: #eef6fd;
+  --color-brand-100: #d9eafa;
+  --color-brand-200: #b5d5f5;
+  --color-brand-300: #8dbfef;
+  --color-brand-400: #6aaeea;
+  --color-brand-500: #4998e3;
+  --color-brand-600: #2f7fcc;
+  --color-brand-700: #2566a6;
+  --color-brand-800: #1d4f80;
+  --color-accent-400: #f5b65e;
+  --color-accent-500: #f2a33a;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root { --surface: #ffffff; }
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-slate-800 antialiased; font-feature-settings: 'cv11', 'ss01'; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
+@utility btn-dark { @apply btn bg-neutral-950 text-white hover:bg-neutral-800; }
+@utility btn-accent { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
+@utility btn-brand { @apply btn rounded-md bg-brand-500 text-white hover:bg-brand-600; }
+@utility btn-black { @apply btn rounded-md bg-neutral-950 text-white hover:bg-neutral-800; }
+@utility btn-line { @apply btn rounded-md border-2 border-neutral-950 text-neutral-950 hover:bg-neutral-950 hover:text-white; }
+@utility btn-outline { @apply btn border border-slate-300 bg-(--surface) text-slate-700 hover:bg-slate-50; }
+@utility btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+@utility btn-sm { @apply px-3 py-1.5 text-xs; }
+@utility input { @apply block w-full rounded-md border border-neutral-300 bg-(--surface) px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none; }
+@utility label { @apply mb-1 block text-sm font-medium text-slate-700; }
+@utility card { @apply rounded-md border border-neutral-200 bg-(--surface) shadow-sm; }
+@utility badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+@utility table { @apply w-full text-left text-sm; }
+@layer components {
+  .table th { @apply border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold tracking-wide text-slate-500 uppercase; }
+  .table td { @apply border-b border-slate-100 px-4 py-3 align-top; }
+}
+
+/* ---------- Motion and loading ---------- */
+@keyframes iit-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes iit-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes iit-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes iit-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes iit-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes iit-growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@utility skeleton { @apply rounded-md; background: linear-gradient(90deg, var(--color-slate-100) 0, var(--color-slate-200) 50%, var(--color-slate-100) 100%); background-size: 800px 100%; animation: iit-shimmer 1.3s linear infinite; }
+@utility anim-slide { animation: iit-slide .22s cubic-bezier(.2,.8,.2,1); }
+@utility anim-fade { animation: iit-fade .18s ease-out; }
+@utility anim-pop { animation: iit-pop .22s ease-out; }
+@utility anim-grow { transform-origin: bottom; animation: iit-grow .6s cubic-bezier(.2,.8,.2,1); }
+@utility anim-growx { transform-origin: left; animation: iit-growx .6s cubic-bezier(.2,.8,.2,1); }
+@utility card-hover { @apply transition duration-150 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md; }
+@media (prefers-reduced-motion: reduce) { .anim-slide, .anim-fade, .anim-pop, .anim-grow, .anim-growx, .skeleton { animation: none; } }
+@layer components { .table tbody tr { @apply transition-colors; } }
+
+/* ---------- Dark mode (portal content area) ---------- */
+.theme-dark {
+  color-scheme: dark;
+  --surface: #111821;
+  --color-slate-50: #1a2230;
+  --color-slate-100: #222c3b;
+  --color-slate-200: #2c3748;
+  --color-slate-300: #3b475a;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #b4c0cf;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+  --color-neutral-50: #161b22;
+  --color-neutral-100: #1f2630;
+  --color-neutral-200: #2a3340;
+  --color-neutral-300: #3a4555;
+  --color-neutral-400: #6b7686;
+  --color-neutral-500: #9aa3b0;
+  --color-neutral-600: #b8c0cb;
+  --color-neutral-700: #d0d6de;
+  --color-neutral-800: #e4e8ee;
+  --color-neutral-900: #f0f3f6;
+  --color-neutral-950: #f8fafc;
+  --color-emerald-50: color-mix(in oklab, #059669 14%, #111821); --color-emerald-100: color-mix(in oklab, #059669 26%, #111821); --color-emerald-600: #34d399; --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0;
+  --color-amber-50: color-mix(in oklab, #d97706 14%, #111821); --color-amber-100: color-mix(in oklab, #d97706 26%, #111821); --color-amber-600: #fbbf24; --color-amber-700: #fcd34d; --color-amber-800: #fde68a;
+  --color-red-50: color-mix(in oklab, #dc2626 14%, #111821); --color-red-100: color-mix(in oklab, #dc2626 26%, #111821); --color-red-600: #f87171; --color-red-700: #fca5a5; --color-red-800: #fecaca;
+  --color-sky-50: color-mix(in oklab, #0284c7 14%, #111821); --color-sky-100: color-mix(in oklab, #0284c7 26%, #111821); --color-sky-600: #38bdf8; --color-sky-700: #7dd3fc; --color-sky-800: #bae6fd;
+  --color-indigo-50: color-mix(in oklab, #4f46e5 14%, #111821); --color-indigo-100: color-mix(in oklab, #4f46e5 26%, #111821); --color-indigo-600: #818cf8; --color-indigo-700: #a5b4fc; --color-indigo-800: #c7d2fe;
+  --color-violet-50: color-mix(in oklab, #7c3aed 14%, #111821); --color-violet-100: color-mix(in oklab, #7c3aed 26%, #111821); --color-violet-600: #a78bfa; --color-violet-700: #c4b5fd; --color-violet-800: #ddd6fe;
+  --color-fuchsia-50: color-mix(in oklab, #c026d3 14%, #111821); --color-fuchsia-100: color-mix(in oklab, #c026d3 26%, #111821); --color-fuchsia-600: #e879f9; --color-fuchsia-700: #f0abfc; --color-fuchsia-800: #f5d0fe;
+  --color-brand-50: #13263a; --color-brand-100: #183252; --color-brand-200: #1f3f66; --color-brand-700: #8dbfef; --color-brand-800: #b5d5f5;
+}
+.theme-dark .bg-white { background-color: var(--surface); }
+.theme-dark .bg-neutral-950 { background-color: #05080c; }
+.theme-dark .text-white { color: #fff; }
+.theme-dark .dark-ink { background-color: #cbd5e1; }
