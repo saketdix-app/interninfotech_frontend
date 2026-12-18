@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import GoogleRating from './GoogleRating';
-import { HIGHLIGHTS, ALBUMS, QUOTES, SOCIAL, PLACED } from '@/lib/proof';
+import { HIGHLIGHTS, ALBUMS, QUOTES, SOCIAL } from '@/lib/proof';
 import { SITE } from '@/lib/site';
 import SocialIcon from './SocialIcon';
 
@@ -25,41 +24,7 @@ export default function TrustBand() {
           </Link>
         </div>
 
-        {PLACED.length > 0 && (
-          <div className="mt-12">
-            <h3 className="text-sm font-semibold tracking-wider text-brand-400 uppercase">Recently placed</h3>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {PLACED.map((p) => (
-                <li key={p.href}>
-                  <a href={p.href} target="_blank" rel="noreferrer" className="group flex h-full flex-col overflow-hidden rounded-xl bg-white/[.06] ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:ring-brand-400/60">
-                    <div className="relative aspect-square overflow-hidden">
-                      <Image src={p.image} alt={`${p.name}, placed as ${p.role} at ${p.company}`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
-                    </div>
-                    <div className="flex items-center justify-between gap-3 p-5">
-                      <div className="min-w-0">
-                        <p className="truncate font-bold">{p.name}</p>
-                        <p className="truncate text-sm text-neutral-400">{p.role} at <span className="text-white">{p.company}</span></p>
-                      </div>
-                      <time dateTime={p.date} className="shrink-0 text-xs text-neutral-500">{fmt(p.date)}</time>
-                    </div>
-                  </a>
-                </li>
-              ))}
-              <li className={`flex flex-col justify-between rounded-xl bg-brand-700 p-6 sm:p-8 ${PLACED.length % 3 === 1 ? 'lg:col-span-2' : ''}`}>
-                <div>
-                  <p className="max-w-md font-display text-2xl leading-tight font-extrabold sm:text-3xl">Your name could be on the next poster.</p>
-                  <p className="mt-3 max-w-md text-sm text-brand-100">Placement support with resume building, mock interviews and job referrals until you are placed.</p>
-                </div>
-                <div className="mt-6 flex flex-col gap-2 lg:max-w-md">
-                  <Link href="/contact?type=INDIVIDUAL" className="btn bg-white py-3 text-neutral-950 hover:bg-brand-50">Book free counselling</Link>
-                  <a href={SITE.social.instagram} target="_blank" rel="noreferrer" className="btn py-3 text-white ring-1 ring-white/40 hover:bg-white/10">See every placement on Instagram</a>
-                </div>
-              </li>
-            </ul>
-          </div>
-        )}
-
-        <h3 className="mt-14 text-sm font-semibold tracking-wider text-brand-400 uppercase">From our Instagram</h3>
+        <h3 className="mt-12 text-sm font-semibold tracking-wider text-brand-400 uppercase">From our Instagram</h3>
         <ul className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
           {[...HIGHLIGHTS].sort((a, b) => b.date.localeCompare(a.date)).map((h) => (
             <li key={h.href} className="w-[78%] shrink-0 snap-start md:w-auto">

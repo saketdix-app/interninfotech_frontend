@@ -10,8 +10,10 @@ export const HIGHLIGHTS = [
 ];
 
 // Placed students, from our Instagram placement posts. Image files live in public/images/.
-// Add the newest first: { name, role, company, date, image, href }.
+// Add the newest first: { name, role, company, image, href? } (href = the Instagram post, if there is one).
 export const PLACED = [
+  { name: 'Anshika Parasai', role: 'Associate Analyst', company: 'Capgemini', image: '/images/placed-capgemini.jpg' },
+  { name: 'Sanjay Patel', role: 'Desktop Support Engineer', company: 'Swastika', image: '/images/placed-swastika.jpg' },
   { name: 'Anish Patidar', role: 'IT Support Engineer', company: 'Annova', date: '2026-10-30', image: '/images/placed-annova.jpg', href: 'https://www.instagram.com/interninfotech1/p/DfJcESjIdBt/' },
 ];
 

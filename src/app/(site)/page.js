@@ -5,6 +5,7 @@ import CourseCard from '@/components/site/CourseCard';
 import EnquiryForm from '@/components/site/EnquiryForm';
 import PageHero from '@/components/site/PageHero';
 import TrustBand from '@/components/site/TrustBand';
+import PlacedStudents from '@/components/site/PlacedStudents';
 import GoogleRating from '@/components/site/GoogleRating';
 import { PAGE_IMAGES } from '@/lib/images';
 import { SITE } from '@/lib/site';
@@ -76,6 +77,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <PlacedStudents />
 
       {/* Courses */}
       <section className="py-20">
