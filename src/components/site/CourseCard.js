@@ -8,7 +8,7 @@ export default function CourseCard({ course }) {
   return (
     <Link href={`/courses/${course.slug}`} className="group card flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-md">
       <div className="relative h-40 overflow-hidden bg-neutral-900">
-        <Image src={courseImage(course.slug)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" />
+        <Image src={courseImage(course.slug)} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col p-6">
       <div className="flex items-center justify-between">

@@ -5,11 +5,19 @@ import { getCourse, getCourses, toolsOf } from '@/lib/courses';
 import EnquiryForm from '@/components/site/EnquiryForm';
 import PageHero from '@/components/site/PageHero';
 import { courseImage } from '@/lib/images';
+import { SITE, jsonLdScript } from '@/lib/site';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const c = await getCourse(slug);
-  return c ? { title: c.title, description: c.tagline || c.description?.slice(0, 150) } : { title: 'Course' };
+  if (!c) return { title: 'Course' };
+  const description = c.tagline || c.description?.slice(0, 155);
+  return {
+    title: c.title,
+    description,
+    alternates: { canonical: `/courses/${c.slug}` },
+    openGraph: { title: `${c.title} | ${SITE.name}`, description, url: `/courses/${c.slug}`, type: 'website' },
+  };
 }
 
 async function CourseDetail({ params }) {
@@ -17,10 +25,28 @@ async function CourseDetail({ params }) {
   const [course, all] = await Promise.all([getCourse(slug), getCourses()]);
   if (!course) notFound();
   const tools = toolsOf(course);
+  // Course rich result for Google: provider, mode and length.
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.title,
+    description: course.tagline || course.description?.slice(0, 300) || course.title,
+    url: `${SITE.url}/courses/${course.slug}`,
+    provider: { '@type': 'EducationalOrganization', '@id': `${SITE.url}/#organization`, name: SITE.name, sameAs: SITE.url },
+    inLanguage: 'en-IN',
+    ...(tools.length ? { teaches: tools.join(', ') } : {}),
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: /online/i.test(course.mode || '') ? 'Online' : 'Onsite',
+      location: { '@type': 'Place', name: SITE.name, address: `${SITE.address.street}, ${SITE.address.city}` },
+      ...(course.durationMonths ? { courseWorkload: `P${course.durationMonths}M` } : {}),
+    },
+  };
   return (
     <>
-      <PageHero image={courseImage(course.slug)} eyebrow={course.durationMonths ? `${course.durationMonths} months · ${course.mode || 'Classroom'}` : course.mode} title={course.title} text={course.tagline}>
-        <Link href="#enquire" className="btn-brand px-8 py-4 text-base">Get fees & batch dates</Link>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(ld)} />
+      <PageHero image={courseImage(course.slug)} imageAlt={`${course.title} course`} eyebrow={course.durationMonths ? `${course.durationMonths} months · ${course.mode || 'Classroom'}` : course.mode} title={course.title} text={course.tagline}>
+        <Link href="#enquire" className="btn-primary px-8 py-4 text-base">Get fees & batch dates</Link>
         {course.highlight && <span className="inline-flex items-center rounded-md bg-neutral-950 px-4 py-2 text-sm font-bold text-white">{course.highlight}</span>}
         <Link href="/courses" className="self-center text-sm font-medium text-neutral-500 hover:text-neutral-950">← All courses</Link>
       </PageHero>

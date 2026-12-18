@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
+import PhoneInput from '@/components/PhoneInput';
 
 const TYPES = [
   { key: 'INDIVIDUAL', label: 'Individual', hint: 'I want to learn' },
@@ -72,7 +73,7 @@ export default function EnquiryForm({ defaultType = 'INDIVIDUAL', courses = [], 
         </div>
         <div>
           <label className={labelCls} htmlFor="enq-phone">Mobile / WhatsApp</label>
-          <input id="enq-phone" className="input" required type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder="+91" />
+          <PhoneInput id="enq-phone" required value={f.phone} onChange={set('phone')} dark={dark} />
         </div>
         <div>
           <label className={labelCls} htmlFor="enq-email">Email</label>
@@ -122,7 +123,7 @@ export default function EnquiryForm({ defaultType = 'INDIVIDUAL', courses = [], 
       </div>
 
       {state.error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>}
-      <button type="submit" disabled={state.loading} className="btn-brand w-full py-3">
+      <button type="submit" disabled={state.loading} data-loading={state.loading || undefined} className="btn-primary w-full py-3">
         {state.loading ? 'Sending...' : type === 'INDIVIDUAL' ? 'Get free counselling' : 'Request a training proposal'}
       </button>
       <p className={`text-center text-xs ${dark ? 'text-slate-400' : 'text-slate-500'}`}>Our team will call you within one working day.</p>

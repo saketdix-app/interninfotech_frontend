@@ -3,13 +3,17 @@ import { PAGE_IMAGES } from '@/lib/images';
 import { getCourses } from '@/lib/courses';
 import EnquiryForm from '@/components/site/EnquiryForm';
 
-export const metadata = { title: 'Contact & Enquiry' };
+export const metadata = {
+  title: 'Contact & Enquiry',
+  description: 'Send an enquiry or book free counselling. A counsellor from INTERNINFOTECH, Indore will call you within one working day.',
+  alternates: { canonical: '/contact' },
+};
 
 export default async function ContactPage() {
   const courses = await getCourses();
   return (
     <>
-    <PageHero image={PAGE_IMAGES.contact} eyebrow="Contact us" title="Let's talk about your goals." text="Whether you want to learn, train your students or upskill your team, send us an enquiry and a counsellor will call you." />
+    <PageHero image={PAGE_IMAGES.contact} imageAlt="A counsellor talking with a student" eyebrow="Contact us" title="Let's talk about your goals." text="Whether you want to learn, train your students or upskill your team, send us an enquiry and a counsellor will call you." />
     <section className="bg-neutral-50 py-16">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr]">
         <div>

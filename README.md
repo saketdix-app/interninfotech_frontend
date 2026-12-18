@@ -120,3 +120,15 @@ Page and course photos in `public/images/` are from [Unsplash](https://unsplash.
 ## License
 
 Private project of INTERNINFOTECH. All rights reserved.
+
+## UI and UX standards (December 2026 polish)
+
+- **Buttons:** one set in `globals.css`: `btn-primary`, `btn-dark`, `btn-line`, `btn-outline`, `btn-ghost`, `btn-sm`. Filled buttons use `brand-700` (#2566a6) so white text passes WCAG AA; `brand-500` is for accents and bars only. Add `data-loading` to a button to show a spinner while it works.
+- **Site details** (phone, address, social links) live in `src/lib/site.js`. Home page proof (Instagram highlights, optional student quotes) lives in `src/lib/proof.js`; add quotes only with the student's consent.
+- **SEO:** `app/opengraph-image.js` (share card), `app/sitemap.js`, `app/robots.js`, JSON-LD for the institute (site layout) and each course. Set `NEXT_PUBLIC_SITE_URL` if the domain changes.
+- **Phones:** website has a sticky WhatsApp / Call / Enquire bar. Portal has bottom tabs per role, pull-to-refresh (`refreshAll` in `ui.js` reloads every `useApi`), swipeable lead cards (right to call, left to WhatsApp), and modals open as bottom sheets you can drag down to close. Gesture hooks: `src/lib/gestures.js`.
+- **Install as an app:** `app/manifest.js` + `public/sw.js` (offline page only, never caches data).
+- **Formats:** money in Indian grouping, dates like "18 Dec 2026", times always in IST with the zone shown; CSV exports use `isoDateTime` ("2026-12-18 16:17"). Phone fields use `components/PhoneInput.js` (country code + number, +91 by default).
+- **Text for translation:** shared labels in `src/lib/i18n.js` (`t('nav.courses')`).
+- **Speed budget:** `budget.json` (LCP under 2.5 s, CLS under 0.1). Web Vitals print to the console in development; set `NEXT_PUBLIC_VITALS_URL` to collect them in production.
+- **Motion:** every animation turns off for users who ask for reduced motion.

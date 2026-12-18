@@ -64,7 +64,7 @@ function LeadDetail() {
           <StatusBadge status={lead.status} />
         </div>
         {!closed && (
-          <button className="btn-accent" onClick={() => setEnrolling(true)}>Enroll as student</button>
+          <button className="btn-primary" onClick={() => setEnrolling(true)}>Enroll as student</button>
         )}
         {closed && lead.enrolledStudent && (
           <span className="text-sm text-emerald-700">Enrolled as {lead.enrolledStudent.name} ({lead.enrolledStudent.email})</span>

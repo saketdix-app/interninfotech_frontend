@@ -18,7 +18,7 @@ export function PhaseBadge({ phase }) {
   return <span className={`badge ${p.cls}`}>{p.label}</span>;
 }
 
-export const fmtWhen = (d) => (d ? new Date(d).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '-');
+export const fmtWhen = (d) => (d ? new Date(d).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata', timeZoneName: 'short' }) : '-');
 
 // <input type="datetime-local"> wants local time without a zone.
 export const toLocalInput = (d) => {

@@ -35,7 +35,7 @@ function LearnPage() {
           </div>
           <div className="mb-4 flex flex-wrap gap-1">
             {FILTERS.filter(([v]) => !v || current.contents.some((c) => c.type === v)).map(([v, l]) => (
-              <button key={l} onClick={() => setType(v)} className={`rounded-full px-3 py-1 text-sm font-medium ${type === v ? 'bg-brand-500 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{l}</button>
+              <button key={l} onClick={() => setType(v)} className={`rounded-full px-3 py-1 text-sm font-medium ${type === v ? 'bg-brand-700 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{l}</button>
             ))}
           </div>
           {!current.contents.length ? <Empty>No material shared with this batch yet.</Empty> : (

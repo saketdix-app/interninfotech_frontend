@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { inr, fmtDate, openFile, titleCase } from '@/lib/api';
+import { inr, fmtDate, openFile, titleCase, isoDateTime } from '@/lib/api';
 import { useApi, PageHeader, Loading, Alert, Empty, StatusBadge, withUser } from '@/components/portal/ui';
 import { useSort, SortTh, exportCsv } from '@/lib/table';
 import { toast } from '@/lib/toast';
@@ -17,7 +17,7 @@ function PaymentsPage() {
     date: (p) => new Date(p.paidAt || p.createdAt).getTime(), student: (p) => p.student?.name, course: (p) => p.enrollment?.course?.title, amount: (p) => Number(p.amount),
     mode: (p) => p.mode, receipt: (p) => p.receipt?.receiptNumber, by: (p) => p.recordedBy?.name,
   });
-  const COLS = [['Date', (p) => fmtDate(p.paidAt || p.createdAt)], ['Student', (p) => p.student?.name], ['Course', (p) => p.enrollment?.course?.title], ['Amount', (p) => Number(p.amount)],
+  const COLS = [['Date', (p) => isoDateTime(p.paidAt || p.createdAt, false)], ['Student', (p) => p.student?.name], ['Course', (p) => p.enrollment?.course?.title], ['Amount', (p) => Number(p.amount)],
     ['Mode', (p) => titleCase(p.mode)], ['Reference', (p) => p.reference], ['Status', (p) => titleCase(p.status)], ['Receipt', (p) => p.receipt?.receiptNumber], ['Recorded by', (p) => p.recordedBy?.name]];
   const total = (data || []).filter((p) => p.status === 'PAID').reduce((s, p) => s + Number(p.amount), 0);
   return (

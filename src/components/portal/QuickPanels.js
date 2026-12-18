@@ -13,7 +13,7 @@ const digits = (p = '') => String(p).replace(/\D/g, '');
 const waLink = (p) => { const d = digits(p); return d ? `https://wa.me/${d.length === 10 ? `91${d}` : d}` : null; };
 
 function QuickButton({ icon, label, href, onClick, active, external }) {
-  const cls = `flex flex-1 flex-col items-center gap-1 rounded-lg border px-2 py-2.5 text-xs font-medium transition ${active ? 'border-brand-500 bg-brand-500 text-white' : 'border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'}`;
+  const cls = `flex flex-1 flex-col items-center gap-1 rounded-lg border px-2 py-2.5 text-xs font-medium transition ${active ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'}`;
   if (href) return <a href={href} className={cls} {...(external && { target: '_blank', rel: 'noreferrer' })}><Icon name={icon} />{label}</a>;
   return <button type="button" onClick={onClick} className={cls} disabled={!onClick}><Icon name={icon} />{label}</button>;
 }
@@ -135,7 +135,7 @@ function PayForm({ enrollments, onDone }) {
       <Field label="Mode"><select className="input" value={f.mode} onChange={set('mode')}>{['UPI', 'CASH', 'BANK_TRANSFER', 'CARD', 'CHEQUE', 'ONLINE'].map((m) => <option key={m} value={m}>{titleCase(m)}</option>)}</select></Field>
       <Field label="Reference"><input className="input" value={f.reference} onChange={set('reference')} placeholder={f.mode === 'CASH' ? 'Optional' : 'UTR / cheque no.'} /></Field>
       <Field label="Status"><select className="input" value={f.status} onChange={set('status')}><option value="PAID">Paid (send receipt)</option><option value="PENDING">Pending check</option></select></Field>
-      <div className="col-span-2 flex justify-end"><button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save payment'}</button></div>
+      <div className="col-span-2 flex justify-end"><button className="btn-primary" disabled={busy} data-loading={busy || undefined}>{busy ? 'Saving…' : 'Save payment'}</button></div>
     </form>
   );
 }
@@ -241,7 +241,7 @@ function FollowUpForm({ id, onDone }) {
     <form onSubmit={submit} className="anim-pop grid gap-3 rounded-lg bg-slate-50 p-4">
       <Field label="What happened on the call?"><textarea className="input" rows={2} required value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} /></Field>
       <Field label="Next call"><input className="input" type="datetime-local" value={f.scheduledAt} onChange={(e) => setF({ ...f, scheduledAt: e.target.value })} /></Field>
-      <div className="flex justify-end"><button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save follow-up'}</button></div>
+      <div className="flex justify-end"><button className="btn-primary" disabled={busy} data-loading={busy || undefined}>{busy ? 'Saving…' : 'Save follow-up'}</button></div>
     </form>
   );
 }
@@ -257,7 +257,7 @@ function NoteForm({ id, onDone }) {
   return (
     <form onSubmit={submit} className="anim-pop flex gap-2 rounded-lg bg-slate-50 p-4">
       <input className="input" autoFocus required placeholder="Add a note to this lead" value={note} onChange={(e) => setNote(e.target.value)} />
-      <button className="btn-primary" disabled={busy}>Add</button>
+      <button className="btn-primary" disabled={busy} data-loading={busy || undefined}>Add</button>
     </form>
   );
 }

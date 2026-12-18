@@ -1,7 +1,13 @@
 'use client';
+import { Icon } from '@/components/portal/icons';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { useDragToClose } from '@/lib/gestures';
+
+// Every mounted useApi registers its loader here, so pull-to-refresh can reload the whole screen.
+const LOADERS = new Set();
+export const refreshAll = () => Promise.all([...LOADERS].map((f) => f(true)));
 
 // Load data from the API with loading/error state and a reload function.
 // `key` forces a reload when it changes (e.g. after another list refreshes).
@@ -9,9 +15,10 @@ export function useApi(path, key) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
-  const load = useCallback(async () => {
+  // silent = refresh in place, keeping what is on screen instead of showing skeletons.
+  const load = useCallback(async (silent) => {
     if (!path) return;
-    setLoading(true);
+    if (silent !== true) setLoading(true);
     try {
       setData(await api(path));
       setError('');
@@ -23,6 +30,7 @@ export function useApi(path, key) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, key]);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => { LOADERS.add(load); return () => { LOADERS.delete(load); }; }, [load]);
   return { data, error, loading, reload: load, setData };
 }
 
@@ -38,12 +46,34 @@ export function PageHeader({ title, subtitle, children }) {
   );
 }
 
+// Animates the number inside a value ("₹1,15,000", "23") from 0 on first show. Off for reduced motion.
+export function CountUp({ value, ms = 700 }) {
+  const text = String(value ?? '');
+  const m = text.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+  const target = m ? Number(m[2].replace(/,/g, '')) : null;
+  const [shown, setShown] = useState(target === null ? text : null);
+  useEffect(() => {
+    if (target === null || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || target < 10) { setShown(text); return; }
+    let raf; const t0 = performance.now();
+    const fmt = (n) => (m[2].includes(',') ? Math.round(n).toLocaleString('en-IN') : String(Math.round(n)));
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms); const e = 1 - (1 - k) ** 3;
+      setShown(k < 1 ? `${m[1]}${fmt(target * e)}${m[3]}` : text);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text]);
+  return <span className="tabular-nums">{shown ?? `${m?.[1] || ''}0${m?.[3] || ''}`}</span>;
+}
+
 export function Stat({ label, value, tone = 'brand', hint }) {
   const tones = { brand: 'text-brand-700', navy: 'text-neutral-950', green: 'text-emerald-600', amber: 'text-amber-600', red: 'text-red-600' };
   return (
     <div className="card p-5">
       <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{label}</p>
-      <p className={`mt-2 font-display text-2xl font-extrabold ${tones[tone]}`}>{value}</p>
+      <p className={`mt-2 font-display text-2xl font-extrabold ${tones[tone]}`}><CountUp value={value} /></p>
       {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
     </div>
   );
@@ -86,46 +116,62 @@ export function Empty({ children, action }) {
   );
 }
 
-// Panel that slides in from the right, for opening a record without leaving the list.
-export function SlideOver({ open, onClose, title, subtitle, children, footer }) {
+function useEscape(open, onClose) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
   }, [open, onClose]);
+}
+
+// Grab bar shown on phones; drag it (or the header) down to close the sheet.
+function SheetHandle() {
+  return <div className="flex justify-center pt-2.5 pb-1 sm:hidden" aria-hidden="true"><span className="h-1.5 w-10 rounded-full bg-slate-300" /></div>;
+}
+
+// Record panel. Desktop: slides in from the right. Phone: a bottom sheet you can drag down to close.
+export function SlideOver({ open, onClose, title, subtitle, children, footer }) {
+  useEscape(open, onClose);
+  const { dy, handlers } = useDragToClose(onClose);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
       <div className="anim-fade absolute inset-0 bg-slate-900/40" onMouseDown={onClose} />
-      <div className="anim-slide absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
-          <div className="min-w-0"><h2 className="truncate text-lg font-bold text-neutral-950">{title}</h2>{subtitle && <div className="mt-0.5 text-xs text-slate-500">{subtitle}</div>}</div>
-          <button className="btn-ghost btn-sm" onClick={onClose} aria-label="Close panel">✕</button>
+      <div style={dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : undefined}
+        className="anim-sheet sm:anim-slide absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-2xl bg-white shadow-2xl transition-transform sm:inset-y-0 sm:right-0 sm:left-auto sm:max-h-none sm:w-full sm:max-w-xl sm:rounded-none">
+        <div {...handlers} className="touch-none sm:touch-auto"><SheetHandle />
+          <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 pt-2 pb-4 sm:px-6 sm:pt-4">
+            <div className="min-w-0"><h2 className="truncate text-lg font-bold text-neutral-950">{title}</h2>{subtitle && <div className="mt-0.5 text-xs text-slate-500">{subtitle}</div>}</div>
+            <button className="btn-ghost btn-sm" onClick={onClose} aria-label="Close panel"><Icon name="close" size={16} /></button>
+          </div>
         </div>
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <div className="border-t border-slate-200 px-6 py-3">{footer}</div>}
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>
+        {footer && <div className="pb-safe border-t border-slate-200 px-5 pt-3 sm:px-6 sm:pb-3">{footer}</div>}
       </div>
     </div>
   );
 }
 
+// Dialog. Desktop: centred card. Phone: a bottom sheet you can drag down to close.
 export function Modal({ open, onClose, title, children, wide }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useEscape(open, onClose);
+  const { dy, handlers } = useDragToClose(onClose);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 sm:items-center" onMouseDown={onClose}>
-      <div className={`card w-full ${wide ? 'max-w-3xl' : 'max-w-lg'} p-6`} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-neutral-950">{title}</h2>
-          <button className="btn-ghost btn-sm" onClick={onClose} aria-label="Close">✕</button>
+    <div className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:overflow-y-auto sm:p-4" onMouseDown={onClose}>
+      <div style={dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : undefined}
+        className={`anim-sheet sm:anim-pop flex max-h-[92dvh] w-full flex-col rounded-t-2xl border border-neutral-200 bg-(--surface) shadow-(--shadow-pop) transition-transform sm:max-h-none sm:rounded-xl ${wide ? 'sm:max-w-3xl' : 'sm:max-w-lg'}`}
+        onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
+        <div {...handlers} className="touch-none sm:touch-auto"><SheetHandle />
+          <div className="flex items-center justify-between px-5 pt-2 pb-3 sm:px-6 sm:pt-6">
+            <h2 className="text-lg font-bold text-neutral-950">{title}</h2>
+            <button className="btn-ghost btn-sm" onClick={onClose} aria-label="Close"><Icon name="close" size={16} /></button>
+          </div>
         </div>
-        {children}
+        <div className="pb-safe overflow-y-auto overscroll-contain px-5 sm:px-6 sm:pb-6">{children}</div>
       </div>
     </div>
   );

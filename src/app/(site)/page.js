@@ -4,7 +4,9 @@ import { getCourses } from '@/lib/courses';
 import CourseCard from '@/components/site/CourseCard';
 import EnquiryForm from '@/components/site/EnquiryForm';
 import PageHero from '@/components/site/PageHero';
+import TrustBand from '@/components/site/TrustBand';
 import { PAGE_IMAGES } from '@/lib/images';
+import { SITE } from '@/lib/site';
 
 const STATS = [
   ['7+', 'Career & custom programs'],
@@ -45,11 +47,11 @@ export default async function Home() {
   const career = courses.filter((c) => !c.isCustom);
   return (
     <>
-      <PageHero tall image={PAGE_IMAGES.home} eyebrow="IT Training Institute · Indore"
+      <PageHero tall image={PAGE_IMAGES.home} imageAlt="Students learning in an INTERNINFOTECH classroom" eyebrow="IT Training Institute · Indore"
         title="We turn learners into job-ready IT professionals."
         text="INTERNINFOTECH delivers hands-on training in Cloud, System Engineering, Python, DevOps and more to individuals, colleges and companies.">
-        <Link href="/contact" className="btn-brand px-10 py-5 text-lg">Talk to our team</Link>
-        <Link href="/courses" className="btn-line px-8 py-5 text-lg">Explore courses</Link>
+        <Link href="/contact" className="btn-primary px-10 py-4 text-lg sm:py-5">Talk to our team</Link>
+        <Link href="/courses" className="btn-line px-8 py-4 text-lg sm:py-5">Explore courses</Link>
       </PageHero>
 
       {/* Stats + quick enquiry */}
@@ -101,7 +103,7 @@ export default async function Home() {
             {AUDIENCES.map((a) => (
               <div key={a.title} className="flex flex-col overflow-hidden rounded-md bg-white shadow-sm">
                 <div className="relative h-48 border-b-4 border-brand-500">
-                  <Image src={a.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                  <Image src={a.image} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-8">
                 <h3 className="text-2xl font-extrabold text-neutral-950">{a.title}</h3>
@@ -111,7 +113,7 @@ export default async function Home() {
                     <li key={p} className="flex gap-2"><span className="text-brand-600">✓</span>{p}</li>
                   ))}
                 </ul>
-                <Link href={a.href} className="btn-black mt-auto self-start">{a.cta}</Link>
+                <Link href={a.href} className="btn-dark mt-auto self-start">{a.cta}</Link>
                 </div>
               </div>
             ))}
@@ -119,11 +121,13 @@ export default async function Home() {
         </div>
       </section>
 
+      <TrustBand />
+
       {/* Why us */}
       <section className="py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div className="relative overflow-hidden rounded-md">
-            <Image src="/students.jpg" alt="Students at INTERNINFOTECH, Indore" width={1060} height={484} className="h-full w-full object-cover" />
+            <Image src={PAGE_IMAGES.students} alt="Students at INTERNINFOTECH, Indore" placeholder="blur" sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full object-cover" />
           </div>
           <div>
             <p className="text-sm font-semibold tracking-wider text-brand-700 uppercase">Why INTERNINFOTECH</p>
@@ -148,9 +152,9 @@ export default async function Home() {
               <h2 className="text-3xl font-extrabold">Not sure which course is right for you?</h2>
               <p className="mt-2 text-neutral-400">Talk to a counsellor. It is free and takes 10 minutes.</p>
             </div>
-            <div className="flex gap-3">
-              <a href="tel:+919826064440" className="btn-brand px-6 py-3">Call +91 98260 64440</a>
-              <Link href="/contact" className="btn rounded-md border-2 border-white px-6 py-3 text-white hover:bg-white hover:text-neutral-950">Send enquiry</Link>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <a href={SITE.phoneHref} className="btn-primary px-6 py-3">Call {SITE.phone}</a>
+              <Link href="/contact" className="btn border-2 border-white px-6 py-3 text-white hover:bg-white hover:text-neutral-950">Send enquiry</Link>
             </div>
           </div>
         </div>

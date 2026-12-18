@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api, fmtDateTime, titleCase } from '@/lib/api';
 import { Alert, Loading, Modal } from '@/components/portal/ui';
 import EnrollModal from '@/components/portal/EnrollModal';
+import { toast } from '@/lib/toast';
 
 const COLUMNS = [
   { status: 'NEW', label: 'New', bar: 'bg-sky-500' },
@@ -54,7 +55,10 @@ export default function LeadBoard({ filters }) {
     }));
     try {
       await api(`/leads/${lead.id}`, { method: 'PATCH', body: { status: to, ...(note && { note }) } });
-      setOk(`${lead.name} moved to ${titleCase(to)}${to === 'READY_FOR_COUNSELLING' ? ' and handed to a counsellor' : ''}.`);
+      const msg = `${lead.name} moved to ${titleCase(to)}${to === 'READY_FOR_COUNSELLING' ? ' and handed to a counsellor' : ''}.`;
+      // Simple stage changes can be undone from the toast; enrolment and handovers cannot.
+      const undoable = !['ENROLLED', 'READY_FOR_COUNSELLING'].includes(to) && !NEEDS_REASON.includes(from);
+      toast(msg, 'success', undoable ? { label: 'Undo', onClick: () => move({ ...lead, status: to }, from) } : undefined);
       if (to === 'READY_FOR_COUNSELLING') reload(); // show the counsellor it was given to
     } catch (e) {
       setError(e.message);

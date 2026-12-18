@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { SITE } from '@/lib/site';
+import SocialIcon from './SocialIcon';
 
 export default function Footer() {
   return (
@@ -34,15 +36,18 @@ export default function Footer() {
         <div>
           <h3 className="text-sm font-semibold text-white">Contact</h3>
           <ul className="mt-4 space-y-2 text-sm">
-            <li>404, 4th Floor, Vibrant Business Tower, AB Road, Indore</li>
-            <li><a href="tel:+919826064440" className="hover:text-white">+91 98260 64440</a></li>
-            <li><a href="mailto:contact@interninfotech.com" className="hover:text-white">contact@interninfotech.com</a></li>
-            <li><a href="https://www.instagram.com/interninfotech1/" target="_blank" rel="noreferrer" className="hover:text-white">Instagram</a></li>
+            <li><address className="not-italic">{SITE.address.street}, {SITE.address.city} {SITE.address.postalCode}</address></li>
+            <li><a href={SITE.phoneHref} className="hover:text-white">{SITE.phone}</a></li>
+            <li><a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a></li>
           </ul>
+          <div className="mt-5 flex gap-2">
+            <a href={SITE.social.instagram} target="_blank" rel="noreferrer" aria-label="INTERNINFOTECH on Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-neutral-950"><SocialIcon name="instagram" size={18} /></a>
+            <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" aria-label="INTERNINFOTECH on LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-neutral-950"><SocialIcon name="linkedin" size={18} /></a>
+          </div>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x py-5 text-xs text-neutral-500">© INTERNINFOTECH, Indore. All rights reserved.</div>
+        <div className="container-x flex flex-wrap justify-between gap-2 py-5 text-xs text-neutral-500"><span>© INTERNINFOTECH, Indore, India. All rights reserved.</span><span>Prices in INR · Times in IST</span></div>
       </div>
     </footer>
   );

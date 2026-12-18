@@ -82,7 +82,7 @@ function Kpi({ href, icon, label, value, now, before, vs, money, tone, note, act
       ) : <p className="mt-1 text-xs text-slate-400">{note}</p>}
       {actions.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3">
-          {actions.map(([t, h]) => <Link key={t} href={h} onClick={(e) => e.stopPropagation()} className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600 transition hover:bg-brand-500 hover:text-white">{t}</Link>)}
+          {actions.map(([t, h]) => <Link key={t} href={h} onClick={(e) => e.stopPropagation()} className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600 transition hover:bg-brand-700 hover:text-white">{t}</Link>)}
         </div>
       )}
     </div>
@@ -125,8 +125,9 @@ function SourceChart({ rows }) {
 
 function StageChart({ rows }) {
   const byKey = Object.fromEntries(rows.map((r) => [r.key, r.count]));
-  const shades = { ENROLLED: 'bg-emerald-500', LOST: 'bg-slate-400', NOT_INTERESTED: 'bg-slate-400' };
-  const ordered = STAGE_ORDER.filter((k) => byKey[k]).map((k) => ({ key: k, count: byKey[k], color: shades[k] || 'bg-neutral-950 dark-ink' }));
+  // One palette: the open pipeline is a blue ramp (lighter = earlier), won is green, closed is grey.
+  const shades = { NEW: 'bg-brand-300', CONTACTED: 'bg-brand-400', FOLLOW_UP: 'bg-brand-500', READY_FOR_COUNSELLING: 'bg-brand-600', COUNSELLING: 'bg-brand-700', ENROLLED: 'bg-emerald-500', LOST: 'bg-slate-400', NOT_INTERESTED: 'bg-slate-400' };
+  const ordered = STAGE_ORDER.filter((k) => byKey[k]).map((k) => ({ key: k, count: byKey[k], color: shades[k] || 'bg-brand-500' }));
   const total = rows.reduce((a, r) => a + r.count, 0);
   const won = byKey.ENROLLED || 0;
   return (
@@ -164,9 +165,9 @@ function FeesChart({ rows }) {
   const total = rows.reduce((a, r) => a + r.collected, 0);
   return (
     <ChartCard title="Fees collected vs due" sub={`Last 6 months · ${inr(total)} collected. Click a month for payments.`}
-      legend={<div className="flex gap-3 text-xs text-slate-500"><span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-brand-500" />Collected</span><span className="flex items-center gap-1"><i className="dark-ink h-2.5 w-2.5 rounded-sm bg-neutral-950" />Due</span></div>}>
+      legend={<div className="flex gap-3 text-xs text-slate-500"><span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-brand-500" />Collected</span><span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-amber-400" />Due</span></div>}>
       <Columns rows={rows} fmt={short} onClick={() => router.push('/portal/payments')}
-        series={[{ key: 'collected', label: 'Collected', color: 'bg-brand-500' }, { key: 'due', label: 'Due', color: 'bg-neutral-950 dark-ink' }]} />
+        series={[{ key: 'collected', label: 'Collected', color: 'bg-brand-500' }, { key: 'due', label: 'Due', color: 'bg-amber-400' }]} />
     </ChartCard>
   );
 }
@@ -216,7 +217,7 @@ const ago = (d) => {
   return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 };
 const initials = (n = '') => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '·';
-const AVATAR = ['bg-brand-500', 'bg-neutral-950', 'bg-emerald-600', 'bg-amber-500', 'bg-violet-600', 'bg-sky-600'];
+const AVATAR = ['bg-brand-700', 'bg-neutral-950', 'bg-emerald-600', 'bg-amber-500', 'bg-violet-600', 'bg-sky-600'];
 const hue = (n = '') => AVATAR[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR.length];
 const LINK = { lead: (id) => `/portal/leads/${id}`, student: (id) => `/portal/students/${id}`, batch: (id) => `/portal/batches/${id}`, exam: (id) => `/portal/exams/${id}` };
 

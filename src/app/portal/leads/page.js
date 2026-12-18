@@ -1,7 +1,9 @@
 'use client';
+import PhoneInput from '@/components/PhoneInput';
+import SwipeCard, { waLink } from '@/components/portal/SwipeCard';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { api, fmtDateTime, titleCase } from '@/lib/api';
+import { api, fmtDateTime, titleCase, isoDateTime } from '@/lib/api';
 import { SortTh, SavedFilters, exportCsv } from '@/lib/table';
 import { toast } from '@/lib/toast';
 import { LeadPanel } from '@/components/portal/QuickPanels';
@@ -37,7 +39,7 @@ function LeadsPage() {
   const onSort = (k) => { setPage(1); setSort((x) => (x.key === k ? { key: k, dir: x.dir === 'asc' ? 'desc' : 'asc' } : { key: k, dir: 'asc' })); };
   const COLS = [['Name', (l) => l.name], ['Phone', (l) => l.phone], ['Email', (l) => l.email], ['City', (l) => l.city], ['Type', (l) => titleCase(l.enquiryType)], ['Company / college', (l) => l.organization],
     ['Source', (l) => titleCase(l.source)], ['Course interest', (l) => l.courseInterest], ['Status', (l) => titleCase(l.status)], ['Tele caller', (l) => l.telecaller?.name], ['Counsellor', (l) => l.counsellor?.name],
-    ['Next follow-up', (l) => fmtDateTime(l.nextFollowUpAt)], ['Added', (l) => fmtDateTime(l.createdAt)]];
+    ['Next follow-up', (l) => isoDateTime(l.nextFollowUpAt)], ['Added', (l) => isoDateTime(l.createdAt)]];
   async function exportAll() {
     try {
       const all = await api(`/leads?${new URLSearchParams(Object.entries({ ...filters, sort: sort.key, dir: sort.key && sort.dir, pageSize: 1000 }).filter(([, v]) => v))}`);
@@ -129,7 +131,36 @@ function LeadsPage() {
       {view === 'board' ? <LeadBoard filters={filters} /> : <>
       <Alert>{error}</Alert>
       {loading && !data ? <Loading /> : data?.items.length === 0 ? <Empty>No leads match these filters.</Empty> : data && (
-        <div className="card overflow-x-auto">
+        <>
+        {/* Phones: swipeable cards. Swipe right to call, left to WhatsApp, tap to open. */}
+        <p className="mb-2 text-xs text-slate-500 md:hidden">Swipe a lead right to call, left to WhatsApp. Tap to open.</p>
+        <ul className="space-y-2.5 md:hidden">
+          {data.items.map((l) => (
+            <SwipeCard key={l.id} onOpen={() => setPanel(l.id)}
+              right={l.phone ? { label: 'Call', icon: 'phone', color: 'bg-brand-700', run: () => { window.location.href = `tel:${l.phone.replace(/\s/g, '')}`; } } : null}
+              left={l.phone ? { label: 'WhatsApp', icon: 'whatsapp', color: 'bg-emerald-600', run: () => window.open(waLink(l.phone), '_blank', 'noopener') } : null}>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold text-neutral-950">{l.name}</p>
+                  <p className="truncate text-xs text-slate-500">{l.phone || l.email}{l.courseInterest ? ` · ${l.courseInterest}` : ''}</p>
+                </div>
+                <StatusBadge status={l.status} />
+              </div>
+              <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+                <span>{titleCase(l.source)} · {l.telecaller?.name || <span className="text-amber-600">Unassigned</span>}</span>
+                {l.nextFollowUpAt && <span className={new Date(l.nextFollowUpAt) < new Date() ? 'font-semibold text-red-600' : ''}>{fmtDateTime(l.nextFollowUpAt)}</span>}
+              </div>
+            </SwipeCard>
+          ))}
+        </ul>
+        <div className="mt-3 flex items-center justify-between text-sm text-slate-500 md:hidden">
+          <span>{data.total} leads</span>
+          <div className="flex gap-2">
+            <button className="btn-outline btn-sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+            <button className="btn-outline btn-sm" disabled={page * data.pageSize >= data.total} onClick={() => setPage(page + 1)}>Next</button>
+          </div>
+        </div>
+        <div className="card hidden overflow-x-auto md:block">
           <table className="table">
             <thead><tr>
               <th className="w-8"><input type="checkbox" aria-label="Select all on this page" checked={allShown} onChange={() => setPicked(allShown ? picked.filter((id) => !rowsShown.some((l) => l.id === id)) : [...new Set([...picked, ...rowsShown.map((l) => l.id)])])} /></th>
@@ -166,6 +197,7 @@ function LeadsPage() {
             </div>
           </div>
         </div>
+        </>
       )}
       </>}
       <LeadPanel id={panel} onClose={() => setPanel(null)} onChanged={reload} />
@@ -202,7 +234,7 @@ function AddLead({ open, onClose, onSaved }) {
     <Modal open={open} onClose={onClose} title="Add a lead">
       <form onSubmit={save} className="grid gap-3 sm:grid-cols-2">
         <Field label="Name"><input className="input" required value={f.name} onChange={set('name')} /></Field>
-        <Field label="Phone"><input className="input" value={f.phone} onChange={set('phone')} /></Field>
+        <Field label="Phone"><PhoneInput value={f.phone} onChange={set('phone')} /></Field>
         <Field label="Email"><input className="input" type="email" value={f.email} onChange={set('email')} /></Field>
         <Field label="City"><input className="input" value={f.city} onChange={set('city')} /></Field>
         <Field label="Source">

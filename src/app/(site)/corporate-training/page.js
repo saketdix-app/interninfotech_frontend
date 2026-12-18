@@ -3,7 +3,7 @@ import PageHero from '@/components/site/PageHero';
 import { PAGE_IMAGES } from '@/lib/images';
 import EnquiryForm from '@/components/site/EnquiryForm';
 
-export const metadata = { title: 'Corporate Training', description: 'Custom IT training for your staff: AWS, DevOps, Python, cybersecurity and more.' };
+export const metadata = { title: 'Corporate Training', description: 'Custom IT training for your staff: AWS, DevOps, Python, cybersecurity and more.', alternates: { canonical: '/corporate-training' } };
 
 const OFFER = [
   ['Cloud & DevOps', 'AWS, Azure, Docker, Kubernetes, CI/CD and Terraform for engineering and ops teams.'],
@@ -20,7 +20,7 @@ export default async function CorporatePage() {
   const courses = await getCourses();
   return (
     <>
-      <PageHero image={PAGE_IMAGES.companies} eyebrow="For companies" title={<>Upskill your team with training built around your stack</>} text="Short, practical programs delivered by working engineers, scheduled around your business." />
+      <PageHero image={PAGE_IMAGES.companies} imageAlt="A team of professionals in a training workshop" eyebrow="For companies" title={<>Upskill your team with training built around your stack</>} text="Short, practical programs delivered by working engineers, scheduled around your business." />
       <section className="py-16">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_460px]">
           <div>

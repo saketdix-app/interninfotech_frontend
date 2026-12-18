@@ -1,4 +1,5 @@
 'use client';
+import { Icon } from '@/components/portal/icons';
 import { Timeline } from '@/components/portal/Insights';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -87,7 +88,7 @@ function StudentDetail() {
                     {e.batches.map((b) => (
                       <span key={b.id} className={`badge ${b.isActive ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-500'}`}>
                         {b.name}{!b.isActive && ' (off)'}
-                        {canEnroll && <button className="ml-1 text-slate-400 hover:text-red-600" onClick={() => removeBatch(e, b)} aria-label={`Remove from ${b.name}`}>✕</button>}
+                        {canEnroll && <button className="ml-1 text-slate-400 hover:text-red-600" onClick={() => removeBatch(e, b)} aria-label={`Remove from ${b.name}`}><Icon name="close" size={16} /></button>}
                       </span>
                     ))}
                     {!e.batches.length && <span className="text-slate-400">none yet</span>}
@@ -111,7 +112,7 @@ function StudentDetail() {
                         {i.note && <span className="text-xs text-slate-500">{i.note}</span>}
                         <span className="ml-auto text-xs text-slate-400">{i.lastReminderAt ? `Reminded ${fmtDate(i.lastReminderAt)} (${i.reminderCount}×)` : i.outstanding > 0 ? (i.status === 'OVERDUE' ? 'Weekly reminder until paid' : 'Auto reminder when payment window opens') : ''}</span>
                         {isAccounts && i.outstanding > 0 && <button className="btn-ghost btn-sm" onClick={() => remind(i.id)}>Remind now</button>}
-                        {isAccounts && <button className="btn-ghost btn-sm text-red-600" onClick={() => removeDue(i.id)} aria-label="Remove due date">✕</button>}
+                        {isAccounts && <button className="btn-ghost btn-sm text-red-600" onClick={() => removeDue(i.id)} aria-label="Remove due date"><Icon name="close" size={16} /></button>}
                       </li>
                     ))}
                   </ul>
@@ -226,7 +227,7 @@ function PaymentForm({ enrollment, payment, onClose, onSaved }) {
         <div className="sm:col-span-2"><Alert>{err}</Alert></div>
         <div className="flex justify-end gap-2 sm:col-span-2">
           <button type="button" className="btn-outline" onClick={onClose}>Cancel</button>
-          <button className="btn-primary" disabled={busy}>{busy ? 'Saving...' : 'Save payment'}</button>
+          <button className="btn-primary" disabled={busy} data-loading={busy || undefined}>{busy ? 'Saving...' : 'Save payment'}</button>
         </div>
       </form>
     </Modal>

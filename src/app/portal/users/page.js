@@ -75,7 +75,7 @@ function UsersPage() {
                   <td>
                     <div className="flex flex-wrap items-center gap-1">
                       {rolesOfU(u).map((r, i) => (
-                        <span key={r} className={`badge ${i === 0 ? 'bg-brand-500 text-white' : 'bg-brand-100 text-brand-800'}`} title={i === 0 ? 'Main role' : 'Extra role'}>{ROLE_LABEL[r]}</span>
+                        <span key={r} className={`badge ${i === 0 ? 'bg-brand-700 text-white' : 'bg-brand-100 text-brand-800'}`} title={i === 0 ? 'Main role' : 'Extra role'}>{ROLE_LABEL[r]}</span>
                       ))}
                       {u.role !== 'STUDENT' && <button className="btn-ghost btn-sm text-brand-700" onClick={() => setEditing(u)}>Edit</button>}
                     </div>

@@ -1,4 +1,5 @@
 'use client';
+import PhoneInput from '@/components/PhoneInput';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -66,7 +67,7 @@ function SettingsPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Full name"><input className="input" required value={f.name} onChange={set('name')} /></Field>
             <Field label="Email (used to log in)"><input className="input" type="email" required value={f.email} onChange={set('email')} /></Field>
-            <Field label="Mobile"><input className="input" value={f.phone} onChange={set('phone')} /></Field>
+            <Field label="Mobile"><PhoneInput value={f.phone} onChange={set('phone')} /></Field>
             {f.profile && <>
               <Field label="Date of birth"><input className="input" type="date" value={f.profile.dateOfBirth} onChange={setP('dateOfBirth')} /></Field>
               <Field label="Qualification"><input className="input" value={f.profile.qualification} onChange={setP('qualification')} placeholder="B.Tech, BCA, 12th..." /></Field>
@@ -81,8 +82,8 @@ function SettingsPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Parent / guardian name"><input className="input" value={f.profile.parentName} onChange={setP('parentName')} /></Field>
               <Field label="Parent email"><input className="input" type="email" value={f.profile.parentEmail} onChange={setP('parentEmail')} /></Field>
-              <Field label="Parent mobile"><input className="input" value={f.profile.parentPhone} onChange={setP('parentPhone')} /></Field>
-              <Field label="Alternate mobile"><input className="input" value={f.profile.parentAltPhone} onChange={setP('parentAltPhone')} /></Field>
+              <Field label="Parent mobile"><PhoneInput value={f.profile.parentPhone} onChange={setP('parentPhone')} /></Field>
+              <Field label="Alternate mobile"><PhoneInput value={f.profile.parentAltPhone} onChange={setP('parentAltPhone')} /></Field>
             </div>
           </section>
           <section className="card p-5">

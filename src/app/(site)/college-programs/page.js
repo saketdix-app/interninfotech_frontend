@@ -3,7 +3,7 @@ import PageHero from '@/components/site/PageHero';
 import { PAGE_IMAGES } from '@/lib/images';
 import EnquiryForm from '@/components/site/EnquiryForm';
 
-export const metadata = { title: 'College Programs', description: 'Placement-focused IT training, workshops and bootcamps for colleges.' };
+export const metadata = { title: 'College Programs', description: 'Placement-focused IT training, workshops and bootcamps for colleges.', alternates: { canonical: '/college-programs' } };
 
 const PROGRAMS = [
   ['Placement bootcamps', 'Intensive 2 to 6 week programs that make final-year students interview-ready.'],
@@ -18,7 +18,7 @@ export default async function CollegePage() {
   const courses = await getCourses();
   return (
     <>
-      <PageHero image={PAGE_IMAGES.colleges} eyebrow="For colleges & universities" title={<>Make your students industry-ready before they graduate</>} text="On-campus or at our Indore centre, designed with your Training & Placement team." />
+      <PageHero image={PAGE_IMAGES.colleges} imageAlt="College students in a training session" eyebrow="For colleges & universities" title={<>Make your students industry-ready before they graduate</>} text="On-campus or at our Indore centre, designed with your Training & Placement team." />
       <section className="py-16">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_460px]">
           <div>

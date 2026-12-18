@@ -1,4 +1,6 @@
 'use client';
+import { Icon } from '@/components/portal/icons';
+import PhoneInput from '@/components/PhoneInput';
 // Turns a lead into a student: creates the login, the enrollment with fee, and (optionally) the batch place.
 import { useState } from 'react';
 import { api } from '@/lib/api';
@@ -67,7 +69,7 @@ export default function EnrollModal({ lead, onClose, onDone }) {
       <form onSubmit={submit} className="grid gap-3 sm:grid-cols-3">
         <Field label="Student name"><input className="input" required value={f.name} onChange={set('name')} /></Field>
         <Field label="Email (login)"><input className="input" type="email" required value={f.email} onChange={set('email')} /></Field>
-        <Field label="Mobile / WhatsApp"><input className="input" required value={f.phone} onChange={set('phone')} /></Field>
+        <Field label="Mobile / WhatsApp"><PhoneInput required value={f.phone} onChange={set('phone')} /></Field>
         <div className="space-y-2 sm:col-span-3">
           <p className="text-sm font-semibold text-neutral-950">Courses</p>
           {rows.map((r, k) => {
@@ -89,7 +91,7 @@ export default function EnrollModal({ lead, onClose, onDone }) {
                 </Field>
                 <Field label="Fee (₹)"><input className="input" type="number" min="0" required value={r.totalFee} onChange={setRow(k, 'totalFee')} /></Field>
                 <Field label="Discount (₹)"><input className="input" type="number" min="0" value={r.discount} onChange={setRow(k, 'discount')} /></Field>
-                <button type="button" className="btn-ghost btn-sm mb-1 text-red-600 disabled:invisible" disabled={rows.length === 1} onClick={() => setRows(rows.filter((_, i) => i !== k))} aria-label="Remove course">✕</button>
+                <button type="button" className="btn-ghost btn-sm mb-1 text-red-600 disabled:invisible" disabled={rows.length === 1} onClick={() => setRows(rows.filter((_, i) => i !== k))} aria-label="Remove course"><Icon name="close" size={16} /></button>
                 <div className="sm:col-span-5">
                   <FeePlanFields value={r.plan} net={Number(r.totalFee || 0) - Number(r.discount || 0)} onChange={(plan) => setRows(rows.map((x, i) => (i === k ? { ...x, plan } : x)))} />
                 </div>
@@ -111,7 +113,7 @@ export default function EnrollModal({ lead, onClose, onDone }) {
           </button>
           <div className="flex gap-2">
             <button type="button" className="btn-outline" onClick={onClose}>Cancel</button>
-            <button className="btn-accent">Enroll student</button>
+            <button className="btn-primary">Enroll student</button>
           </div>
         </div>
       </form>

@@ -58,9 +58,18 @@ export async function openFile(path, { download = false, filename } = {}) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
+// Formats: money in Indian grouping (₹1,15,000), dates as "18 Dec 2026" (never ambiguous 12/11 vs 11/12),
+// times always in India time with the zone shown ("4:17 pm IST"), so staff or students abroad read the same time.
+export const TZ = 'Asia/Kolkata';
 export const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
-export const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '-');
-export const fmtDateTime = (d) => (d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '-');
+export const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ }) : '-');
+export const fmtDateTime = (d) => (d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: TZ, timeZoneName: 'short' }) : '-');
+// For CSV exports: sortable ISO-style text in India time, e.g. "2026-12-18 16:17" (Excel and Sheets read it as a date).
+export const isoDateTime = (d, withTime = true) => {
+  if (!d) return '';
+  const s = new Date(d).toLocaleString('sv-SE', { timeZone: TZ, hour12: false });
+  return withTime ? s.slice(0, 16) : s.slice(0, 10);
+};
 export const titleCase = (s) => (s ? String(s).replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : '');
 
 // Study material: ask the API for a short-lived link (S3 or local stream) and open it.

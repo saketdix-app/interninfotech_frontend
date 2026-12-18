@@ -42,7 +42,7 @@ export default function ContentItem({ c, onError, meta, actions }) {
           {c.type === 'NOTE' && c.body && <p className="mt-2 rounded-md bg-slate-50 p-3 text-sm whitespace-pre-wrap text-slate-700">{c.body}</p>}
         </div>
         <div className="flex shrink-0 flex-wrap justify-end gap-1">
-          {playable && <button className="btn-outline btn-sm" disabled={busy} onClick={toggle}>{media ? 'Close' : busy ? 'Loading…' : c.type === 'IMAGE' ? 'View' : 'Play'}</button>}
+          {playable && <button className="btn-outline btn-sm" disabled={busy} data-loading={busy || undefined} onClick={toggle}>{media ? 'Close' : busy ? 'Loading…' : c.type === 'IMAGE' ? 'View' : 'Play'}</button>}
           {c.filePath && <button className="btn-ghost btn-sm" onClick={() => openContent(c.id, { download: playable }).catch((e) => onError?.(e.message))}>{playable ? 'Download' : 'Open'}</button>}
           {c.url && <a className="btn-ghost btn-sm" href={c.url} target="_blank" rel="noreferrer">Open link</a>}
           {actions}

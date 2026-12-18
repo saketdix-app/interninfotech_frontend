@@ -20,27 +20,43 @@
   --color-accent-500: #f2a33a;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Shape and depth tokens */
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / .06), 0 1px 3px rgb(15 23 42 / .04);
+  --shadow-pop: 0 12px 32px -8px rgb(15 23 42 / .22);
+  --ease-out-soft: cubic-bezier(.2, .8, .2, 1);
 }
 
 :root { --surface: #ffffff; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Keyboard focus: a clear ring on every interactive element, only for keyboard users. */
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 4px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; border-radius: .5rem; background: #0b1a2e; color: #fff; padding: .75rem 1rem; font-weight: 600; transition: top .15s; }
+.skip-link:focus { top: 1rem; }
+
+/* Spinner shown inside a button while it is working: <button data-loading>. */
+.btn-spin, [data-loading]::before { content: ''; width: 1em; height: 1em; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: iit-spin .7s linear infinite; }
+[data-loading] { pointer-events: none; opacity: .85; }
+@keyframes iit-spin { to { transform: rotate(1turn); } }
 body { @apply bg-white text-slate-800 antialiased; font-feature-settings: 'cv11', 'ss01'; }
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
 @utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60; }
-@utility btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
+/* Buttons: one set. Filled buttons use brand-700 so white text passes WCAG AA (5.95:1);
+   brand-500 (#4998e3) is kept for accents, bars and large display text only. */
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition duration-150 select-none active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100; }
+@utility btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-800; }
 @utility btn-dark { @apply btn bg-neutral-950 text-white hover:bg-neutral-800; }
-@utility btn-accent { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
-@utility btn-brand { @apply btn rounded-md bg-brand-500 text-white hover:bg-brand-600; }
-@utility btn-black { @apply btn rounded-md bg-neutral-950 text-white hover:bg-neutral-800; }
-@utility btn-line { @apply btn rounded-md border-2 border-neutral-950 text-neutral-950 hover:bg-neutral-950 hover:text-white; }
+@utility btn-line { @apply btn border-2 border-neutral-950 text-neutral-950 hover:bg-neutral-950 hover:text-white; }
 @utility btn-outline { @apply btn border border-slate-300 bg-(--surface) text-slate-700 hover:bg-slate-50; }
 @utility btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
 @utility btn-sm { @apply px-3 py-1.5 text-xs; }
 @utility input { @apply block w-full rounded-md border border-neutral-300 bg-(--surface) px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none; }
 @utility label { @apply mb-1 block text-sm font-medium text-slate-700; }
-@utility card { @apply rounded-md border border-neutral-200 bg-(--surface) shadow-sm; }
+@utility card { @apply rounded-lg border border-neutral-200 bg-(--surface) shadow-(--shadow-card); }
 @utility badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
 @utility table { @apply w-full text-left text-sm; }
 @layer components {
@@ -61,8 +77,22 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 @utility anim-pop { animation: iit-pop .22s ease-out; }
 @utility anim-grow { transform-origin: bottom; animation: iit-grow .6s cubic-bezier(.2,.8,.2,1); }
 @utility anim-growx { transform-origin: left; animation: iit-growx .6s cubic-bezier(.2,.8,.2,1); }
-@utility card-hover { @apply transition duration-150 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md; }
-@media (prefers-reduced-motion: reduce) { .anim-slide, .anim-fade, .anim-pop, .anim-grow, .anim-growx, .skeleton { animation: none; } }
+@utility card-hover { @apply transition duration-150 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md active:translate-y-0 active:scale-[.99]; }
+@keyframes iit-sheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@utility anim-sheet { animation: iit-sheet .26s var(--ease-out-soft); }
+@utility pb-safe { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Page changes fade and rise slightly (React <ViewTransition>, browsers that support it). */
+::view-transition-old(page) { animation: 120ms ease-out both iit-vt-out; }
+::view-transition-new(page) { animation: 220ms var(--ease-out-soft) both iit-vt-in; }
+@keyframes iit-vt-out { to { opacity: 0; } }
+@keyframes iit-vt-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .anim-slide, .anim-fade, .anim-pop, .anim-grow, .anim-growx, .anim-sheet, .skeleton, .btn-spin, [data-loading]::before { animation: none; }
+  ::view-transition-old(page), ::view-transition-new(page) { animation: none; }
+  .btn, .card-hover { transition: none; transform: none !important; }
+}
 @layer components { .table tbody tr { @apply transition-colors; } }
 
 /* ---------- Dark mode (portal content area) ---------- */
@@ -104,3 +134,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 .theme-dark .bg-neutral-950 { background-color: #05080c; }
 .theme-dark .text-white { color: #fff; }
 .theme-dark .dark-ink { background-color: #cbd5e1; }
+/* Filled brand surfaces keep the dark blue in dark mode so white text stays readable. */
+.theme-dark .btn-primary, .theme-dark .bg-brand-700 { background-color: #2566a6; }
+.theme-dark .btn-primary:hover { background-color: #2f7fcc; }

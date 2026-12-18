@@ -15,14 +15,14 @@ export default function AuthLayout({ children }) {
         </div>
         <p className="relative text-xs text-slate-500">© INTERNINFOTECH, Indore</p>
       </div>
-      <div className="flex items-center justify-center p-6">
+      <main id="main" className="flex items-center justify-center p-6">
         <div className="w-full max-w-md">
           <Link href="/" className="mb-8 inline-block lg:hidden">
             <Image src="/logo.png" alt="INTERNINFOTECH" width={180} height={40} className="h-8 w-auto" />
           </Link>
           {children}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -181,7 +181,7 @@ function Paper({ exam, onDone }) {
               const done = (answers[x.id] || []).length > 0;
               return (
                 <button key={x.id} onClick={() => setI(k)} aria-label={`Question ${k + 1}`}
-                  className={`relative h-9 rounded-md text-sm font-semibold ring-1 transition ${k === i ? 'ring-2 ring-brand-500' : 'ring-slate-200'} ${done ? 'bg-brand-500 text-white' : 'bg-white text-slate-600'}`}>
+                  className={`relative h-9 rounded-md text-sm font-semibold ring-1 transition ${k === i ? 'ring-2 ring-brand-500' : 'ring-slate-200'} ${done ? 'bg-brand-700 text-white' : 'bg-white text-slate-600'}`}>
                   {k + 1}
                   {flagged.has(x.id) && <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-500" />}
                 </button>

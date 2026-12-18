@@ -1,4 +1,5 @@
 'use client';
+import PhoneInput from '@/components/PhoneInput';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -60,7 +61,7 @@ export default function SignupPage() {
             <input className="input" type="email" required value={f.email} onChange={set('email')} autoComplete="email" />
           </label>
           <label className="block"><span className="label">Mobile (WhatsApp)</span>
-            <input className="input" type="tel" required value={f.phone} onChange={set('phone')} autoComplete="tel" />
+            <PhoneInput required value={f.phone} onChange={set('phone')} />
           </label>
         </div>
         <label className="block"><span className="label">Password</span>
@@ -74,7 +75,7 @@ export default function SignupPage() {
           </label>
         )}
         {err && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{err}</p>}
-        <button className="btn-primary w-full py-3" disabled={busy}>{busy ? 'Creating account...' : 'Create account'}</button>
+        <button className="btn-primary w-full py-3" disabled={busy} data-loading={busy || undefined}>{busy ? 'Creating account...' : 'Create account'}</button>
       </form>
       <p className="mt-6 text-center text-sm text-slate-600">Already have an account? <Link href="/login" className="font-semibold text-brand-700">Sign in</Link></p>
     </>

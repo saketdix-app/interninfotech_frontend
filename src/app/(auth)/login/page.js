@@ -35,7 +35,7 @@ export default function LoginPage() {
           <input className="input" type="password" required autoComplete="current-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
         </label>
         {err && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{err}</p>}
-        <button className="btn-primary w-full py-3" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</button>
+        <button className="btn-primary w-full py-3" disabled={busy} data-loading={busy || undefined}>{busy ? 'Signing in...' : 'Sign in'}</button>
       </form>
       <p className="mt-6 text-center text-sm text-slate-600">New here? <Link href="/signup" className="font-semibold text-brand-700">Create an account</Link></p>
     </>

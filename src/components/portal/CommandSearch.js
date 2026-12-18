@@ -65,7 +65,7 @@ export default function CommandSearch({ open, onClose, pages }) {
                 {head && <div className="px-4 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">{head}</div>}
                 <button type="button" role="option" aria-selected={i === at} onMouseEnter={() => setAt(i)} onClick={() => go(it)}
                   className={`flex w-full items-center gap-3 px-4 py-2 text-left ${i === at ? 'bg-brand-50' : ''}`}>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${i === at ? 'bg-brand-500 text-white' : 'bg-slate-100 text-slate-500'}`}><Icon name={it.icon} size={16} /></span>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${i === at ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-500'}`}><Icon name={it.icon} size={16} /></span>
                   <span className="min-w-0"><span className="block truncate text-sm font-medium text-slate-900">{it.title}</span><span className="block truncate text-xs text-slate-500">{it.sub}</span></span>
                   {i === at && <span className="ml-auto text-xs text-brand-700">↵</span>}
                 </button>

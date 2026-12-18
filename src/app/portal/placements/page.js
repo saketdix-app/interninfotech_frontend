@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { api, openFile, fmtDate } from '@/lib/api';
+import { api, openFile, fmtDate, isoDateTime } from '@/lib/api';
 import { useApi, PageHeader, Loading, Alert, Empty, Modal, Field, StatusBadge, withUser } from '@/components/portal/ui';
 import { fmtWhen, toLocalInput } from '@/components/portal/exam';
 import { useSort, SortTh, exportCsv } from '@/lib/table';
@@ -157,7 +157,7 @@ function Interviews({ status, setStatus }) {
   const toggle = (id) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
   const toggleAll = () => setPicked(allShown ? picked.filter((id) => !rows.some((s) => s.id === id)) : [...new Set([...picked, ...rows.map((s) => s.id)])]);
   const COLS = [['Enrollment no.', (r) => r.student.enrollmentNo], ['Student', (r) => r.student.name], ['Email', (r) => r.student.email], ['Phone', (r) => r.student.phone],
-    ['Company', (r) => r.company], ['Job role', (r) => r.jobRole], ['Date & time', (r) => fmtWhen(r.scheduledAt)], ['Mode', (r) => MODES[r.mode]], ['Venue / link', (r) => r.location],
+    ['Company', (r) => r.company], ['Job role', (r) => r.jobRole], ['Date & time', (r) => isoDateTime(r.scheduledAt)], ['Mode', (r) => MODES[r.mode]], ['Venue / link', (r) => r.location],
     ['Status', (r) => r.status], ['Result note', (r) => r.resultNote], ['Scheduled by', (r) => r.createdBy?.name]];
   const doExport = (list, name) => { exportCsv(name, COLS, list); toast(`Exported ${plural(list.length, 'interview')}`); };
   const reopen = async (id) => {
@@ -168,7 +168,7 @@ function Interviews({ status, setStatus }) {
     <>
       <div className="mb-4 flex flex-wrap gap-2">
         {[['', 'All'], ['SCHEDULED', 'Scheduled'], ['SELECTED', 'Selected'], ['REJECTED', 'Not selected'], ['CANCELLED', 'Cancelled']].map(([k, l]) => (
-          <button key={k} onClick={() => { setStatus(k); setPicked([]); }} className={`badge px-3 py-1.5 ${status === k ? 'bg-brand-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200'}`}>{l}</button>
+          <button key={k} onClick={() => { setStatus(k); setPicked([]); }} className={`badge px-3 py-1.5 ${status === k ? 'bg-brand-700 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200'}`}>{l}</button>
         ))}
       </div>
       <div className="card mb-4 flex flex-wrap items-center gap-3 p-4">
@@ -294,7 +294,7 @@ function ScheduleModal({ students, interview, onClose, onDone, onCancelInterview
         <div className="flex flex-wrap justify-end gap-2">
           {onCancelInterview && <button type="button" className="btn-ghost mr-auto text-red-600" onClick={onCancelInterview}>Cancel interview</button>}
           <button type="button" className="btn-outline" onClick={onClose}>Close</button>
-          <button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : interview ? 'Save changes' : `Schedule${students.length > 1 ? ` ${students.length} interviews` : ''}`}</button>
+          <button className="btn-primary" disabled={busy} data-loading={busy || undefined}>{busy ? 'Saving…' : interview ? 'Save changes' : `Schedule${students.length > 1 ? ` ${students.length} interviews` : ''}`}</button>
         </div>
       </form>
     </Modal>
@@ -331,7 +331,7 @@ function ResultModal({ ids, status, name, onClose, onDone }) {
         <Alert>{err}</Alert>
         <div className="flex justify-end gap-2">
           <button type="button" className="btn-outline" onClick={onClose}>Close</button>
-          <button className={`btn ${c.cls}`} disabled={busy}>{busy ? 'Saving…' : c.button}</button>
+          <button className={`btn ${c.cls}`} disabled={busy} data-loading={busy || undefined}>{busy ? 'Saving…' : c.button}</button>
         </div>
       </form>
     </Modal>

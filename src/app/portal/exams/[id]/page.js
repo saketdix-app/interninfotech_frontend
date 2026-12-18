@@ -1,4 +1,5 @@
 'use client';
+import { Icon } from '@/components/portal/icons';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -55,7 +56,7 @@ function ExamDetail() {
           {p !== 'closed' && <button className="btn-outline" onClick={() => setEditing(true)}>Edit</button>}
           {p === 'draft' && <button className="btn-primary" onClick={act('publish', 'Exam scheduled. Students have been told the date and time.')}>Schedule</button>}
           {['draft', 'upcoming'].includes(p) && !started && (
-            <button className="btn-accent" onClick={act('start-now', 'Exam is open now. Students have been told.', `Open "${exam.title}" now? Students can start straight away and have ${exam.joinWindowMinutes} minutes to begin.`)}>Start now</button>
+            <button className="btn-primary" onClick={act('start-now', 'Exam is open now. Students have been told.', `Open "${exam.title}" now? Students can start straight away and have ${exam.joinWindowMinutes} minutes to begin.`)}>Start now</button>
           )}
           {p === 'upcoming' && !started && <button className="btn-outline" onClick={act('unschedule', 'Moved back to draft.')}>Back to draft</button>}
           {['live', 'ending', 'finished'].includes(p) && (
@@ -244,7 +245,7 @@ function Assign({ exam, onChange, setMsg }) {
               </span>
               <span className="flex items-center gap-2">
                 <span className="badge bg-brand-100 text-brand-800">{a.set.name}</span>
-                {exam.phase !== 'closed' && <button className="btn-ghost btn-sm text-red-600" onClick={() => remove(a)} aria-label="Remove">✕</button>}
+                {exam.phase !== 'closed' && <button className="btn-ghost btn-sm text-red-600" onClick={() => remove(a)} aria-label="Remove"><Icon name="close" size={16} /></button>}
               </span>
             </li>
           ))}
