@@ -10,7 +10,7 @@ export const SITE = {
   whatsapp: 'https://wa.me/919826064440?text=Hi%20INTERNINFOTECH%2C%20I%20want%20course%20details',
   email: 'contact@interninfotech.com',
   address: {
-    street: '404, 4th Floor, Vibrant Business Tower, AB Road',
+    street: '404, 4th Floor, Vibrant Business Tower, Geeta Bhavan Square, AB Road',
     city: 'Indore',
     region: 'Madhya Pradesh',
     postalCode: '452001',
@@ -19,6 +19,13 @@ export const SITE = {
   social: {
     instagram: 'https://www.instagram.com/interninfotech1/',
     linkedin: 'https://in.linkedin.com/company/interninfotech',
+  },
+  // Google Business Profile. Update rating and count by hand when they change (Google has no free live feed).
+  google: {
+    rating: 4.9,
+    reviews: 14,
+    asOf: '2026-12-18',
+    url: 'https://maps.google.com/?cid=11549312160970078486',
   },
   locale: 'en_IN',
   timeZone: 'Asia/Kolkata',
@@ -46,6 +53,7 @@ export function organizationJsonLd() {
       postalCode: SITE.address.postalCode,
       addressCountry: SITE.address.country,
     },
+    hasMap: SITE.google.url,
     sameAs: Object.values(SITE.social),
   };
 }

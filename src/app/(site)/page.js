@@ -5,6 +5,7 @@ import CourseCard from '@/components/site/CourseCard';
 import EnquiryForm from '@/components/site/EnquiryForm';
 import PageHero from '@/components/site/PageHero';
 import TrustBand from '@/components/site/TrustBand';
+import GoogleRating from '@/components/site/GoogleRating';
 import { PAGE_IMAGES } from '@/lib/images';
 import { SITE } from '@/lib/site';
 
@@ -52,6 +53,7 @@ export default async function Home() {
         text="INTERNINFOTECH delivers hands-on training in Cloud, System Engineering, Python, DevOps and more to individuals, colleges and companies.">
         <Link href="/contact" className="btn-primary px-10 py-4 text-lg sm:py-5">Talk to our team</Link>
         <Link href="/courses" className="btn-line px-8 py-4 text-lg sm:py-5">Explore courses</Link>
+        <GoogleRating className="w-fit! self-start sm:basis-full" />
       </PageHero>
 
       {/* Stats + quick enquiry */}

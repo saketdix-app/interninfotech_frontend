@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { SITE } from '@/lib/site';
 import SocialIcon from './SocialIcon';
+import GoogleRating from './GoogleRating';
 
 export default function Footer() {
   return (
@@ -36,7 +37,7 @@ export default function Footer() {
         <div>
           <h3 className="text-sm font-semibold text-white">Contact</h3>
           <ul className="mt-4 space-y-2 text-sm">
-            <li><address className="not-italic">{SITE.address.street}, {SITE.address.city} {SITE.address.postalCode}</address></li>
+            <li><a href={SITE.google.url} target="_blank" rel="noreferrer" className="hover:text-white"><address className="not-italic">{SITE.address.street}, {SITE.address.city} {SITE.address.postalCode}</address></a></li>
             <li><a href={SITE.phoneHref} className="hover:text-white">{SITE.phone}</a></li>
             <li><a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a></li>
           </ul>
@@ -44,6 +45,7 @@ export default function Footer() {
             <a href={SITE.social.instagram} target="_blank" rel="noreferrer" aria-label="INTERNINFOTECH on Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-neutral-950"><SocialIcon name="instagram" size={18} /></a>
             <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" aria-label="INTERNINFOTECH on LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-neutral-950"><SocialIcon name="linkedin" size={18} /></a>
           </div>
+          <GoogleRating tone="dark" className="mt-4" />
         </div>
       </div>
       <div className="border-t border-white/10">
