@@ -34,6 +34,7 @@ export const useAuth = () => useContext(AuthCtx);
 export const ROLE_LABEL = {
   ADMIN: 'Admin', FACULTY: 'Faculty', STUDENT: 'Student', COUNSELLOR: 'Counsellor', SALES: 'Sales',
   MARKETING: 'Marketing', TELECALLER: 'Tele Caller', ACCOUNTS: 'Accounts', EXAM_COORDINATOR: 'Exam Coordinator',
+  TPO: 'Placement Officer (TPO)',
 };
 
 // Every role the person holds (main role first). Admin can give one person several roles.

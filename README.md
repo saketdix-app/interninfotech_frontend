@@ -15,13 +15,14 @@ Public website and role-based portal for the INTERNINFOTECH training institute, 
 ### Portal (`/portal`), by role
 | Role | Pages |
 |---|---|
-| **Student** | Dashboard with courses, batches and balance; *My learning* (video, audio, image and document viewer); *Fees & receipts*; *My exams* and certificates; notifications; settings (email, phone, parent contacts, WhatsApp / email opt-in) |
+| **Student** | Dashboard with courses, batches and balance; *My learning* (video, audio, image and document viewer); *Fees & receipts*; *My exams* and certificates; *My interviews* (placement interviews and results); notifications; settings (email, phone, parent contacts, WhatsApp / email opt-in) |
 | **Faculty** | Batches, study material upload and sharing, messages to their batches |
 | **Tele caller** | Own leads as a list or drag-and-drop pipeline board, follow-ups, notes, stage changes |
 | **Counsellor** | Leads ready for counselling, enroll in one or more courses with a fee plan, add to batches |
 | **Sales / Marketing** | All leads, dashboard insights; marketing sees *Integrations* (Meta, WhatsApp, LinkedIn, webhooks) |
 | **Accounts** | Students' fees, installments and due dates, record payments, receipts, reminders, upload existing students |
 | **Exam coordinator** | Exams, question upload, assignment, scheduling, results |
+| **TPO** (Training and Placement Officer) | *Placements*: students ready for placement (certificate + completed batch) appear on their own; schedule interviews for one or many students; mark selected / not selected / cancelled |
 | **Admin** | Everything, plus *Users & approvals* (several roles per person), courses, lead and student bulk upload, *Activity log* |
 
 Portal extras: dashboard KPI cards and charts, **Ctrl/Cmd + K** search across students, leads, batches and receipts, side panels with quick actions, sortable tables with saved filters, bulk actions, CSV export, collapsible menu and **dark mode**.
@@ -47,7 +48,7 @@ frontend/
 │   │   ├── (site)/          public website: home, courses, colleges, companies, contact, verify
 │   │   ├── (auth)/          login and sign-up
 │   │   ├── portal/          portal pages: dashboard, leads, students, batches, content, learn,
-│   │   │                    fees, payments, exams, my-exams, messages, notifications, users,
+│   │   │                    fees, payments, exams, my-exams, placements, my-interviews, messages, notifications, users,
 │   │   │                    integrations, activity, settings
 │   │   ├── layout.js        root layout
 │   │   └── globals.css      Tailwind and theme (light / dark)

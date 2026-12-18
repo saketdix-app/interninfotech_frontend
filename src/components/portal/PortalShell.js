@@ -14,6 +14,8 @@ const MENU = [
   { href: '/portal/learn', icon: 'learn', label: 'My learning', roles: ['STUDENT'] },
   { href: '/portal/my-exams', icon: 'exam', label: 'My exams', roles: ['STUDENT'] },
   { href: '/portal/exams', icon: 'exam', label: 'Exams', roles: ['ADMIN', 'EXAM_COORDINATOR'] },
+  { href: '/portal/my-interviews', icon: 'briefcase', label: 'My interviews', roles: ['STUDENT'] },
+  { href: '/portal/placements', icon: 'briefcase', label: 'Placements', roles: ['ADMIN', 'TPO'] },
   { href: '/portal/batches', icon: 'batches', label: 'Batches', roles: ['ADMIN', 'FACULTY', 'COUNSELLOR', 'ACCOUNTS'] },
   { href: '/portal/content', icon: 'content', label: 'Study material', roles: ['ADMIN', 'FACULTY'] },
   { href: '/portal/students', icon: 'students', label: 'Students', roles: ['ADMIN', 'ACCOUNTS', 'COUNSELLOR', 'FACULTY'] },

@@ -15,6 +15,7 @@ const ROLE_HINT = {
   SALES: 'Sees all leads',
   MARKETING: 'Sees all leads and integrations',
   EXAM_COORDINATOR: 'Creates, schedules and marks online exams; issues certificates',
+  TPO: 'Training & placement: sees certified students, schedules interviews, records selected / rejected',
 };
 const rolesOfU = (u) => (u.roles?.length ? u.roles : [u.role]);
 

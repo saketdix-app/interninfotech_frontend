@@ -6,7 +6,7 @@ import { api, setToken } from '@/lib/api';
 
 const ROLES = [
   ['STUDENT', 'Student'], ['FACULTY', 'Faculty'], ['COUNSELLOR', 'Counsellor'], ['TELECALLER', 'Tele Caller'],
-  ['SALES', 'Sales'], ['MARKETING', 'Marketing'], ['ACCOUNTS', 'Accounts'],
+  ['SALES', 'Sales'], ['MARKETING', 'Marketing'], ['ACCOUNTS', 'Accounts'], ['TPO', 'Training & Placement Officer'],
 ];
 
 export default function SignupPage() {

@@ -146,6 +146,7 @@ const STATUS_TONE = {
   COUNSELLING: 'bg-fuchsia-100 text-fuchsia-700', ENROLLED: 'bg-emerald-100 text-emerald-700', LOST: 'bg-red-100 text-red-700',
   PAID: 'bg-emerald-100 text-emerald-700', PENDING: 'bg-amber-100 text-amber-700', FAILED: 'bg-red-100 text-red-700', REFUNDED: 'bg-slate-200 text-slate-600',
   ACTIVE: 'bg-emerald-100 text-emerald-700', DISABLED: 'bg-red-100 text-red-700', COMPLETED: 'bg-sky-100 text-sky-700', DROPPED: 'bg-slate-200 text-slate-600',
+  SCHEDULED: 'bg-indigo-100 text-indigo-700', SELECTED: 'bg-emerald-100 text-emerald-700', REJECTED: 'bg-red-100 text-red-700', CANCELLED: 'bg-slate-200 text-slate-600',
 };
 
 export function StatusBadge({ status }) {
